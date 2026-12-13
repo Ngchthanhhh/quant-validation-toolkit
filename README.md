@@ -5,7 +5,7 @@
 Statistical validation, leakage-safe splitting, random-entry baseline calibration, and synthetic bar-vs-tick divergence demos for systematic trading research.
 
 ## Goals
-- **Quantify and reduce** backtest overfitting and selection bias using **Deflated Sharpe Ratio (DSR)** with explicit trial-count (`N`) accounting.
+- **Quantify** backtest overfitting and selection bias using **Deflated Sharpe Ratio (DSR)** with explicit trial-count (`N`) accounting.
 - Enforce chronological **Dev / Validation / Holdout** splits with purge buffers and **SHA-256 holdout sealing**.
 - Benchmark directional strategies against **trade-count-calibrated (`±5%`) random-entry baselines** split by `BUY` / `SELL`.
 - Decompose bar-vs-tick simulation differences **exactly** (force-close blind spot, same-exit stop slippage, intra-bar order reversals) on synthetic random-walk data. On a driftless walk only stop slippage is systematically negative; the force-close term averages ~0 and its sign depends on the exit logic.
@@ -65,6 +65,8 @@ See [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) for pre-registration discipline
 > **Scope.** The code in this repository runs on synthetic data only. The empirical figures below come from private research on XAUUSD H4 and **cannot be reproduced from this repository**; caveats are annotated on each figure. In that private audit:
 > - Paired bar-vs-tick difference: **`-0.013R/trade`** (95% time-cluster bootstrap CI `[-0.023, -0.004]`), small relative to the bot-vs-random gap.
 > - Bot-vs-random baseline gap: **`~+0.08R/trade`** in Fig. 3 (both evaluated on the same bar-based engine).
+>
+> See also: [`mql5-python-parity-harness`](https://github.com/Ngchthanhhh/mql5-python-parity-harness) (MQL5 parity harness).
 
 Research code for education. Nothing here is investment advice.
 
@@ -72,19 +74,19 @@ Research code for education. Nothing here is investment advice.
 
 ### 1. Bar Backtest vs. Tick Simulation
 ![Bar vs Tick](figures/fig1_bar_vs_tick.png)
-*Illustrative empirical result from private XAUUSD H4 research (not reproducible from synthetic demo).*
+*Empirical result from private XAUUSD H4 research; not reproducible from this repository.*
 
 ### 2. Stress-Test Funnel & V8 Holdout
 ![Stress-Test Funnel and Holdout](figures/fig2_funnel_and_holdout.png)
-*Illustrative empirical result from private XAUUSD H4 research (not reproducible from synthetic demo).*
+*Empirical result from private XAUUSD H4 research; not reproducible from this repository.*
 
 ### 3. Random-Entry Baseline (BUY / SELL Split)
 ![Random-Entry Baseline](figures/fig3_random_baseline.png)
-*Illustrative empirical result from private XAUUSD H4 research (not reproducible from synthetic demo).*
+*Empirical result from private XAUUSD H4 research; not reproducible from this repository.*
 
 ### 4. ML Meta-Labeling Null Result
 ![ML Null Result](figures/fig5_ml_null.png)
-*Illustrative empirical result from private XAUUSD H4 research (not reproducible from synthetic demo).*
+*Empirical result from private XAUUSD H4 research; not reproducible from this repository.*
 
 ### Additional figures
 - [Regime dependence by year](figures/fig4_regime_by_year.png) (development vs. descriptive-only validation; illustrative, private data)
